@@ -13,10 +13,12 @@
     linkedin: '',       // Partner ID de LinkedIn (solo números)
     linkedinConversiones: {
       // ID de conversión de Campaign Manager por tipo de clic (opcional)
-      whatsapp: '', correo: '', telefono: ''
+      whatsapp: '', correo: '', telefono: '', piloto: ''
     },
     meta: ''            // ID del Meta Pixel (solo números)
   };
+
+  window.CMRO_LINKEDIN_LEAD = Number(CONFIG.linkedinConversiones.piloto) || 0;
 
   var CLAVE = 'cmro_consentimiento';   // valor guardado: "aceptado" | "rechazado"
   var VERSION = '1';                   // subir si cambia la política y hay que volver a preguntar
