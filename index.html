@@ -456,6 +456,48 @@
     .wa-float svg { width: 26px; height: 26px; }
     @media (max-width: 640px) { .wa-float { right: 14px; bottom: 14px; padding: 0 14px; } .wa-float span { display: none; } }
     @media (prefers-reduced-motion: reduce) { .wa-float { transition: none; } }
+
+    /* Ventana "Pedir piloto" */
+    .section-cta { margin-top: 34px; }
+    .piloto-dialog { width: min(560px, calc(100% - 32px)); max-height: calc(100dvh - 48px); padding: 0; border: 0; border-radius: 26px;
+      background: var(--card); color: var(--ink); box-shadow: 0 30px 80px rgba(3, 42, 73, .35); }
+    .piloto-dialog::backdrop { background: rgba(3, 26, 46, .62); backdrop-filter: blur(3px); }
+    .piloto-dialog[open] { animation: aparecer .22s ease-out; }
+    @keyframes aparecer { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    .piloto-head { position: relative; padding: 28px 30px 18px; background: var(--blue-950); color: #fff; }
+    .piloto-head .section-kicker { color: var(--yellow-500); margin: 0 0 8px; }
+    .piloto-head h2 { margin: 0; font-size: 1.6rem; line-height: 1.15; letter-spacing: -.02em; }
+    .piloto-head p { margin: 10px 0 0; color: #bcd3ea; font-size: .95rem; }
+    .piloto-cerrar { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border: 0; border-radius: 50%;
+      background: rgba(255,255,255,.12); color: #fff; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+    .piloto-cerrar:hover { background: rgba(255,255,255,.22); }
+    .piloto-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; padding: 24px 30px 28px; overflow-y: auto; }
+    .piloto-form label { display: grid; gap: 6px; font-size: .88rem; font-weight: 700; color: var(--blue-950); }
+    .piloto-form .ancho { grid-column: 1 / -1; }
+    .piloto-form input, .piloto-form textarea { font: inherit; font-size: 16px; font-weight: 500; color: var(--ink); width: 100%;
+      padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fbfbf9; }
+    .piloto-form input:focus, .piloto-form textarea:focus { outline: 2px solid var(--blue-700); outline-offset: 1px; border-color: transparent; }
+    .piloto-form textarea { min-height: 88px; resize: vertical; }
+    .piloto-form .nota { grid-column: 1 / -1; margin: 0; font-size: .82rem; color: var(--muted); }
+    .piloto-form .nota a { color: var(--blue-900); }
+    .piloto-form .btn { grid-column: 1 / -1; border: 0; cursor: pointer; font: inherit; font-weight: 900; }
+    .piloto-form .btn:disabled { opacity: .6; cursor: wait; }
+    .form-estado { grid-column: 1 / -1; margin: 0; min-height: 1.2em; font-size: .9rem; color: var(--orange-500); font-weight: 700; }
+    .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .piloto-ok { display: none; padding: 34px 30px 32px; text-align: center; }
+    .piloto-ok h3 { margin: 0 0 8px; font-size: 1.4rem; color: var(--blue-950); }
+    .piloto-ok p { margin: 0 0 22px; color: var(--muted); }
+    .piloto-ok .hero-actions { justify-content: center; }
+    .piloto-dialog.enviado .piloto-form { display: none; }
+    .piloto-dialog.enviado .piloto-ok { display: block; }
+    @media (max-width: 640px) {
+      .piloto-dialog { width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; border-radius: 0; }
+      .piloto-dialog[open] { display: flex; flex-direction: column; }
+      .piloto-head { padding: 22px 64px 16px 20px; }
+      .piloto-form { grid-template-columns: 1fr; padding: 20px; }
+      .piloto-dialog[open] .piloto-form, .piloto-dialog[open] .piloto-ok { flex: 1; min-height: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { .piloto-dialog[open] { animation: none; } }
   </style>
 </head>
 <body>
@@ -471,7 +513,7 @@
         <a href="#impacto">Impacto</a>
         <a href="#equipo">Equipo</a>
         <a href="#piloto">Piloto</a>
-        <a class="nav-cta" data-cta="conversemos-menu" href="https://wa.me/56968475291?text=Hola%20Consigliere%20MRO%2C%20quiero%20evaluar%20un%20piloto%20para%20Tail%20Spend%20MRO" target="_blank" rel="noopener">Conversemos</a>
+        <a class="nav-cta" data-cta="piloto-menu" data-abrir-piloto href="#pedir-piloto">Pedir piloto</a>
       </nav>
     </div>
   </header>
@@ -484,8 +526,8 @@
           <h1>Libera a compras de lo operativo. Recupera control sobre tu MRO.</h1>
           <p class="lead">Haz que tu equipo de compras se dedique a lo estratégico y déjanos lo operativo a nosotros. <strong>Te ayudamos</strong> a sostener el control sobre tus compras.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" data-cta="diagnostico-hero" href="https://wa.me/56968475291?text=Hola%20Consigliere%20MRO%2C%20quiero%20agendar%20un%20diagn%C3%B3stico%20de%20Tail%20Spend%20MRO" target="_blank" rel="noopener">Agendar diagnóstico</a>
-            <a class="btn btn-secondary" data-cta="piloto-hero" href="#piloto">Ver piloto de 60 días</a>
+            <a class="btn btn-primary" data-cta="piloto-hero" data-abrir-piloto href="#pedir-piloto">Pedir piloto de 60 días</a>
+            <a class="btn btn-secondary" data-cta="ver-piloto-hero" href="#piloto">Cómo funciona el piloto</a>
           </div>
           <p class="microcopy">Piloto reversible · Inicio por categorías críticas · Medición con KPIs acordados</p>
         </div>
@@ -637,6 +679,9 @@
           <article class="step"><div class="step-number">3</div><h3>Medición</h3><p>Medimos KPIs relevantes: tiempo, ahorro, urgencias y trazabilidad.</p></article>
           <article class="step"><div class="step-number">4</div><h3>Decisión</h3><p>Si el modelo no cumple expectativas, vuelves atrás sin bloqueo.</p></article>
         </div>
+        <div class="hero-actions section-cta">
+          <a class="btn btn-primary" data-cta="piloto-seccion" data-abrir-piloto href="#pedir-piloto">Pedir piloto de 60 días</a>
+        </div>
       </div>
     </section>
 
@@ -646,8 +691,8 @@
           <h2>Empieza con un diagnóstico de Tail Spend MRO.</h2>
           <p>Revisemos tus categorías, proveedores, urgencias y carga operativa para definir si un piloto tiene sentido económico y operativo.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" data-cta="whatsapp-cierre" href="https://wa.me/56968475291?text=Hola%20Consigliere%20MRO%2C%20quiero%20evaluar%20un%20piloto%20de%2060%20d%C3%ADas" target="_blank" rel="noopener">Escribir por WhatsApp</a>
-            <a class="btn btn-secondary" data-cta="correo-cierre" href="mailto:contacto@consiglieremro.cl?subject=Diagn%C3%B3stico%20Tail%20Spend%20MRO&body=Hola%20Consigliere%20MRO%2C%0A%0AQuiero%20evaluar%20un%20diagn%C3%B3stico%20para%20compras%20MRO.%0A%0AEmpresa%3A%0ARubro%3A%0ACategor%C3%ADas%20cr%C3%ADticas%3A%0A">Enviar correo</a>
+            <a class="btn btn-primary" data-cta="piloto-cierre" data-abrir-piloto href="#pedir-piloto">Pedir piloto de 60 días</a>
+            <a class="btn btn-secondary" data-cta="whatsapp-cierre" href="https://wa.me/56968475291?text=Hola%20Consigliere%20MRO%2C%20quiero%20evaluar%20un%20piloto%20de%2060%20d%C3%ADas" target="_blank" rel="noopener">Escribir por WhatsApp</a>
           </div>
         </div>
         <aside class="contact-card" aria-label="Datos de contacto">
@@ -677,7 +722,38 @@
       <button type="button" class="cookie-accept" data-consentimiento="aceptado">Aceptar</button>
     </div>
   </div>
+
+  <dialog id="pedir-piloto" class="piloto-dialog" aria-labelledby="piloto-titulo">
+    <div class="piloto-head">
+      <p class="section-kicker">Piloto de 60 días</p>
+      <h2 id="piloto-titulo">Valida el modelo con 2 o 3 categorías</h2>
+      <p>Déjanos tus datos y te contactamos para definir el alcance. Piloto reversible, con KPIs acordados.</p>
+      <button type="button" class="piloto-cerrar" data-cerrar aria-label="Cerrar">×</button>
+    </div>
+    <form class="piloto-form" novalidate>
+      <label>Nombre<input name="nombre" autocomplete="name" required></label>
+      <label>Empresa<input name="empresa" autocomplete="organization" required></label>
+      <label>Cargo<input name="cargo" autocomplete="organization-title"></label>
+      <label>Rubro<input name="rubro" placeholder="Minería, forestal, manufactura…"></label>
+      <label>Correo<input name="correo" type="email" autocomplete="email" required></label>
+      <label>Teléfono<input name="telefono" type="tel" autocomplete="tel" placeholder="+56 9"></label>
+      <label class="ancho">Categorías críticas<textarea name="categorias" placeholder="¿Qué compras menores o urgentes les quitan más tiempo?"></textarea></label>
+      <div class="trampa" aria-hidden="true"><label>Sitio web<input name="sitio_web" tabindex="-1" autocomplete="off"></label></div>
+      <p class="nota">Usaremos estos datos solo para responder tu solicitud. <a href="privacidad.html">Política de privacidad</a>.</p>
+      <button type="submit" class="btn btn-primary">Enviar solicitud</button>
+      <p class="form-estado" role="status" aria-live="polite"></p>
+    </form>
+    <div class="piloto-ok">
+      <h3>¡Solicitud recibida!</h3>
+      <p>Te contactaremos para coordinar el alcance del piloto.</p>
+      <div class="hero-actions">
+        <a class="btn btn-secondary" data-cta="whatsapp-tras-formulario" href="https://wa.me/56968475291?text=Hola%20Consigliere%20MRO%2C%20acabo%20de%20enviar%20la%20solicitud%20de%20piloto." target="_blank" rel="noopener">Seguir por WhatsApp</a>
+        <button type="button" class="btn btn-primary" data-cerrar>Cerrar</button>
+      </div>
+    </div>
+  </dialog>
   <script src="consentimiento.js" defer></script>
   <script src="whatsapp.js" defer></script>
+  <script src="piloto.js" defer></script>
 </body>
 </html>
