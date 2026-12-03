@@ -437,6 +437,16 @@
       .team-visual { min-height: 320px; }
       .price { align-items: flex-start; flex-direction: column; }
     }
+
+    /* Ajustes móvil: botón Conversemos visible y áreas táctiles de contacto */
+    .contact-item a { display: inline-flex; align-items: center; min-height: 44px; }
+    @media (max-width: 920px) {
+      .navlinks { display: flex; gap: 0; }
+      .navlinks a:not(.nav-cta) { display: none; }
+    }
+    @media (max-width: 640px) {
+      .nav-cta { padding: 10px 16px; font-size: .88rem; }
+    }
   </style>
 </head>
 <body>
