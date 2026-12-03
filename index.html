@@ -447,6 +447,15 @@
     @media (max-width: 640px) {
       .nav-cta { padding: 10px 16px; font-size: .88rem; }
     }
+
+    /* Botón flotante de WhatsApp */
+    .wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 900; display: inline-flex; align-items: center; gap: 8px;
+      min-height: 52px; padding: 0 18px 0 14px; border-radius: 999px; background: #25d366; color: #0b3d1f; font-weight: 800;
+      text-decoration: none; box-shadow: 0 14px 30px rgba(3, 42, 73, .25); transition: transform .2s ease; }
+    .wa-float:hover { transform: translateY(-2px); }
+    .wa-float svg { width: 26px; height: 26px; }
+    @media (max-width: 640px) { .wa-float { right: 14px; bottom: 14px; padding: 0 14px; } .wa-float span { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .wa-float { transition: none; } }
   </style>
 </head>
 <body>
@@ -571,7 +580,7 @@
       </div>
     </section>
 
-    <section class="case">
+    <section id="caso" class="case">
       <div class="container">
         <p class="section-kicker">Caso de impacto</p>
         <h2 class="section-title">Cuando una compra menor deja de ser invisible.</h2>
@@ -590,7 +599,7 @@
       </div>
     </section>
 
-    <section class="models">
+    <section id="modelos" class="models">
       <div class="container">
         <p class="section-kicker">Modelos de trabajo</p>
         <h2 class="section-title">Dos formas de partir, según tu nivel de control requerido.</h2>
@@ -669,5 +678,6 @@
     </div>
   </div>
   <script src="consentimiento.js" defer></script>
+  <script src="whatsapp.js" defer></script>
 </body>
 </html>

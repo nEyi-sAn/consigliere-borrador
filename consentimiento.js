@@ -85,7 +85,7 @@
     var href = a.getAttribute('href') || '';
     var metodo = tipoDeEnlace(href);
     var cta = a.getAttribute('data-cta') || '';           // p. ej. "diagnostico-hero", "piloto-hero"
-    var seccion = (a.closest('[id]') || {}).id || '';      // sección de la página donde se hizo clic
+    var seccion = a.getAttribute('data-seccion') || (a.closest('[id]') || {}).id || '';      // sección de la página donde se hizo clic
     if (!metodo && !cta) return;
 
     var datos = { metodo: metodo || 'interno', cta: cta || metodo, seccion: seccion, texto: (a.textContent || '').trim().slice(0, 60) };
